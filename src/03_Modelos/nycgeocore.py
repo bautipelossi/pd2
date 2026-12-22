@@ -16,6 +16,11 @@ from branca.element import Element
 from dotenv import load_dotenv
 from folium import plugins
 
+# Mapa base CARTO (requiere API key)
+CARTO_KEY = "cb1_5tap_1_311a2c91dc76a9758bb3db0b"
+CARTO_POSITRON_URL = f"https://basemaps.cartocdn.com/rastertiles/light_all/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}"
+CARTO_ATTR = "© OpenStreetMap contributors, © CARTO"
+
 from pyspark.ml.clustering import KMeans
 from pyspark.ml.feature import MinMaxScaler, VectorAssembler
 from pyspark.ml.functions import vector_to_array
@@ -584,7 +589,12 @@ def incorporar_alquiler_metricas(metricas: DataFrame, alquiler_df: Optional[Data
 
 def crear_mapa(gdf_merged: gpd.GeoDataFrame, usar_cluster: bool = True) -> folium.Map:
     nyc_center = [40.7128, -74.0060]
-    m = folium.Map(location=nyc_center, zoom_start=10, tiles="cartodbpositron", control_scale=True)
+    m = folium.Map(
+        location=nyc_center,
+        zoom_start=10,
+        tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron"),
+        control_scale=True,
+    )
 
     min_val = float(gdf_merged["poder_adquisitivo_0_100"].min())
     max_val = float(gdf_merged["poder_adquisitivo_0_100"].max())

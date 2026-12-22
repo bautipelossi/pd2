@@ -1267,8 +1267,8 @@ const DAYS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado
 function initMap() {
   if (scoreMap) return;
   scoreMap = L.map('score-map', { center: [40.7549, -73.9840], zoom: 12, zoomControl: false });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap © CARTO', subdomains: 'abcd', maxZoom: 19
+  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_5tap_1_311a2c91dc76a9758bb3db0b', {
+    attribution: '© OpenStreetMap contributors, © CARTO', maxZoom: 19
   }).addTo(scoreMap);
   L.control.zoom({ position: 'topright' }).addTo(scoreMap);
   markersLayer = L.layerGroup().addTo(scoreMap);
@@ -1550,8 +1550,8 @@ function selectHora(h) {
 function initDTMap() {
   if (dtMap) return;
   dtMap = L.map('digital-twin-map', { center: [40.72, -73.98], zoom: 11, zoomControl: false });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap © CARTO', subdomains:'abcd', maxZoom:19
+  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_5tap_1_311a2c91dc76a9758bb3db0b', {
+    attribution: '© OpenStreetMap contributors, © CARTO', maxZoom:19
   }).addTo(dtMap);
   L.control.zoom({position:'topright'}).addTo(dtMap);
 }

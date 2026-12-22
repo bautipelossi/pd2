@@ -5,6 +5,11 @@ from folium.plugins import HeatMap
 import os
 from pathlib import Path
 
+# Mapa base CARTO (requiere API key)
+CARTO_KEY = "cb1_5tap_1_311a2c91dc76a9758bb3db0b"
+CARTO_POSITRON_URL = f"https://basemaps.cartocdn.com/rastertiles/light_all/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}"
+CARTO_ATTR = "© OpenStreetMap contributors, © CARTO"
+
 # 
 # CONFIGURACIÓN DE RUTAS RELATIVAS
 # Obtiene la ruta del directorio donde está ESTE script (src/Visualizacion)
@@ -71,9 +76,15 @@ def generar_mapa_animado(df):
         size_max=15,  # Tamaño máximo de los puntos
         zoom=10,
         center={"lat": 40.73, "lon": -73.93},  # Centro de NYC
-        mapbox_style="carto-positron",  # Estilo de mapa limpio
+        mapbox_style="white-bg",  # Fondo vacío; el mapa base CARTO Positron va como capa raster
         title="Evolución del Tráfico Promedio por Hora en NYC"
     )
+    fig.update_layout(mapbox_layers=[{
+        "below": "traces",
+        "sourcetype": "raster",
+        "sourceattribution": CARTO_ATTR,
+        "source": [CARTO_POSITRON_URL],
+    }])
 
     archivo = CARPETA_SALIDA / "1_mapa_animado_trafico.html"
     fig.write_html(archivo)
@@ -98,7 +109,8 @@ def generar_mapa_calor(df):
     heat_data = data_heatmap[['latitude', 'longitude', 'Vol']].values.tolist()
 
     # Creo mapa base
-    m = folium.Map(location=[40.73, -73.93], zoom_start=11, tiles="CartoDB positron")
+    m = folium.Map(location=[40.73, -73.93], zoom_start=11,
+                   tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron"))
 
     # Añado capa de calor
     HeatMap(heat_data, radius=10, blur=15, max_zoom=13).add_to(m)

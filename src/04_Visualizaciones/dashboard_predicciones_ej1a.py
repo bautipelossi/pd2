@@ -10,6 +10,11 @@ from pathlib import Path
 from pyspark.sql import SparkSession, Row
 from pyspark.ml import PipelineModel
 
+# Mapa base CARTO (requiere API key)
+CARTO_KEY = "cb1_5tap_1_311a2c91dc76a9758bb3db0b"
+CARTO_DARK_URL = f"https://basemaps.cartocdn.com/rastertiles/dark_all/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}"
+CARTO_ATTR = "© OpenStreetMap contributors, © CARTO"
+
 def create_spark_session():
     os.environ['PYSPARK_PYTHON'] = sys.executable
     os.environ['PYSPARK_DRIVER_PYTHON'] = sys.executable
@@ -96,8 +101,14 @@ def construir_web_app(spark, modelo, dict_zonas, mapa_geojson, dataset_completo)
             color='prediction', animation_frame='pickup_hour', hover_name='nombre_zona', 
             hover_data={'pulocationid_str': False, 'pickup_hour': False, 'prediction': True},
             color_continuous_scale="Inferno", range_color=[0, max_global],
-            mapbox_style="carto-darkmatter", zoom=9.8, center={"lat": 40.7128, "lon": -73.93} 
+            mapbox_style="white-bg", zoom=9.8, center={"lat": 40.7128, "lon": -73.93} 
         )
+        fig.update_layout(mapbox_layers=[{
+            "below": "traces",
+            "sourcetype": "raster",
+            "sourceattribution": CARTO_ATTR,
+            "source": [CARTO_DARK_URL],
+        }])
 
         fig.update_layout(
             margin={"r":0,"t":0,"l":0,"b":0},

@@ -15,6 +15,11 @@ from dotenv import load_dotenv
 import platform
 import sys
 
+# Mapa base CARTO (requiere API key)
+CARTO_KEY = "cb1_5tap_1_311a2c91dc76a9758bb3db0b"
+CARTO_POSITRON_URL = f"https://basemaps.cartocdn.com/rastertiles/light_all/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}"
+CARTO_ATTR = "© OpenStreetMap contributors, © CARTO"
+
 load_dotenv()
 os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
 os.environ["HOSTNAME"] = "localhost"
@@ -354,7 +359,8 @@ def map_dominant_demand(demanda, DATA_DIR, OUT_DIR):
         "alta": "#de2d26"
     }
 
-    mapa = folium.Map(location=[40.7128, -74.0060], zoom_start=11, tiles="CartoDB positron")
+    mapa = folium.Map(location=[40.7128, -74.0060], zoom_start=11,
+                      tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron"))
 
     for _, row in zones.iterrows():
         if pd.isna(row["nivel_demanda"]):
@@ -476,7 +482,7 @@ def map_global(demanda, DATA_DIR, OUT_DIR):
     mapa = folium.Map(
         location=[40.7128, -74.0060],
         zoom_start=11,
-        tiles="CartoDB positron"
+        tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron")
     )
 
     TimestampedGeoJson(geojson, period="PT1H", duration="PT1H").add_to(mapa)
@@ -557,7 +563,7 @@ def map_local(demanda, DATA_DIR, OUT_DIR):
     mapa = folium.Map(
         location=[40.7128, -74.0060],
         zoom_start=11,
-        tiles="CartoDB positron"
+        tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron")
     )
 
     TimestampedGeoJson(geojson, period="PT1H", duration="PT1H").add_to(mapa)
@@ -678,7 +684,7 @@ def clustering_analysis(demanda, DATA_DIR, OUT_DIR, k=3):
     mapa = folium.Map(
         location=[40.7128, -74.0060],
         zoom_start=11,
-        tiles="CartoDB positron"
+        tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron")
     )
 
     for _, row in zones.iterrows():

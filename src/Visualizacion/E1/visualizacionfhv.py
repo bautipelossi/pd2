@@ -7,6 +7,11 @@ import time
 import numpy as np
 from branca.element import Element
 
+# Mapa base CARTO (requiere API key)
+CARTO_KEY = "cb1_5tap_1_311a2c91dc76a9758bb3db0b"
+CARTO_POSITRON_URL = f"https://basemaps.cartocdn.com/rastertiles/light_all/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}"
+CARTO_ATTR = "© OpenStreetMap contributors, © CARTO"
+
 BASE_DIR = Path(__file__).resolve()
 PROJECT_ROOT = BASE_DIR.parents[3]
 
@@ -136,7 +141,7 @@ def crear_mapa():
     m = folium.Map(
         location=[40.7128, -74.0060],
         zoom_start=11,
-        tiles="cartodbpositron"
+        tiles=folium.TileLayer(CARTO_POSITRON_URL, attr=CARTO_ATTR, name="cartodbpositron")
     )
 
     map_id = m.get_name()
